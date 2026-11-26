@@ -3,186 +3,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Anly - Nowoczesny bot Discord do moderacji, muzyki i ticketów. Sprawdź możliwości Anly na swoim serwerze!">
-    <meta name="keywords" content="Anly, Anly bot, Discord bot, moderacja discord, muzyka discord, tickety discord">
+    <meta name="description" content="HYPE CLIENT - Nowoczesny, zoptymalizowany launcher Minecraft Fabric 1.21.8 z wbudowaną obsługą Modrinth i ZGC.">
     <meta name="author" content="Ajzuk">
-    <title>Anly - Twój serwer, Twoje zasady</title>
+    <title>HYPE CLIENT — Fabric 1.21.8</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="icon" type="image/png" href="logo.png">
 </head>
 <body>
 
-    <nav>
+    <!-- NAWIGACJA -->
+    <nav class="navbar">
         <div class="nav-container">
-            <div class="logo-container">
-                <img src="logo.png" alt="Anly Logo" class="nav-logo">
-                <div class="logo">Anly<span>.</span></div>
-            </div>
+            <a href="#" class="brand-link">
+                <img src="logo.png" alt="" class="nav-logo" onerror="this.style.display='none'">
+                <span class="brand-text">HYPE <span>CLIENT</span></span>
+                <span class="version-pill">1.21.8</span>
+            </a>
+
             <div class="nav-right">
-                <div class="links">
-                    <a href="#features">Możliwości</a>
-                    <a href="#commands">Komendy</a>
-                    <a href="https://discord.gg/e5uyeBZruK" target="_blank">Pomoc</a>
+                <div class="nav-links">
+                    <a href="#preview">Podgląd</a>
+                    <a href="#features">Funkcje</a>
+                    <a href="#specs">Optymalizacja</a>
                 </div>
-                <div class="nav-actions">
-                    <button id="theme-toggle" class="theme-switch" title="Zmień klimat">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                    <a href="https://discord.com/oauth2/authorize?client_id=1488879981236060311&permissions=8&scope=bot%20applications.commands" class="btn-small">Zaproś mnie</a>
-                </div>
+                <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-nav download-trigger">
+                    <i class="fas fa-download"></i> Pobierz v1.0.4
+                </a>
             </div>
         </div>
     </nav>
 
-    <header>
-        <div class="hero" data-aos="fade-up">
-            <div class="hero-image-container">
-                <img src="logo.png" alt="Anly Bot" class="hero-logo">
+    <!-- SEKCJA HERO -->
+    <header class="hero-section">
+        <div class="hero-container">
+            <div class="hero-badges">
+                <span class="version-pill"><i class="fas fa-bolt"></i> Fabric 1.21.8</span>
+                <span class="release-pill" id="releaseTagPill">Wydanie v1.0.4</span>
             </div>
-            
-            <div class="status-badge">● Aktywny, co dziś robimy?</div>
-            <h1>Zróbmy razem coś <span>fajnego</span></h1>
-            <p>Anly to nie tylko bot. To Twoje wsparcie w pilnowaniu porządku, rozkręcaniu imprez muzycznych i szybkim pomaganiu użytkownikom. Prostota, która zachwyca.</p>
-            
-            <div class="hero-btns">
-                <a href="https://discord.com/oauth2/authorize?client_id=1488879981236060311&permissions=8&scope=bot%20applications.commands" class="btn-primary"><i class="fab fa-discord"></i> Dodaj do serwera</a>
-                <a href="#features" class="btn-secondary">Sprawdź możliwości</a>
+
+            <h1>Graj płynniej z <span>HYPE CLIENT</span></h1>
+            <p class="hero-desc">
+                Lekki, nowoczesny launcher stworzony pod maksymalne FPS, szybkie ładowanie zasobów, wbudowaną przeglądarkę modów Modrinth oraz automatyczną konfigurację Javy 21 (ZGC).
+            </p>
+
+            <div class="hero-actions">
+                <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-primary download-trigger" id="mainDownloadBtn">
+                    <i class="fab fa-windows"></i> Pobierz klienta (v1.0.4)
+                </a>
+                <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-secondary">
+                    <i class="fab fa-github"></i> Zobacz na GitHub
+                </a>
+            </div>
+
+            <div class="download-meta" id="downloadMeta">
+                <span>Windows 10/11 (64-bit)</span>
+                <span class="dot">•</span>
+                <span>Premium & Non-Premium</span>
+                <span class="dot">•</span>
+                <span id="assetInfoText">GitHub Release v1.0.4</span>
+            </div>
+
+            <!-- PODGLĄD OKNA KLIENTA (1:1 DESIGN Z LAUNCHERA) -->
+            <div class="launcher-mockup" id="preview">
+                <div class="mockup-titlebar">
+                    <div class="mockup-titlebar-left">
+                        <span class="mockup-brand">HYPE <span>CLIENT</span></span>
+                        <span class="mockup-tag">1.21.8</span>
+                        <span class="mockup-tag ver">v1.0.4</span>
+                    </div>
+                    <div class="mockup-controls">
+                        <span>—</span>
+                        <span>□</span>
+                        <span class="close">×</span>
+                    </div>
+                </div>
+
+                <div class="mockup-body">
+                    <aside class="mockup-sidebar">
+                        <div class="mockup-nav">
+                            <div class="m-nav-item active"><i class="fas fa-home"></i> Strona główna</div>
+                            <div class="m-nav-item"><i class="fas fa-cube"></i> Mody</div>
+                            <div class="m-nav-item"><i class="fas fa-star"></i> Kosmetyki</div>
+                            <div class="m-nav-item"><i class="fas fa-user"></i> Konta</div>
+                            <div class="m-nav-item"><i class="fas fa-cog"></i> Ustawienia</div>
+                        </div>
+
+                        <div class="mockup-account">
+                            <div class="mockup-avatar">A</div>
+                            <div>
+                                <div class="mockup-nick">Ajzuk</div>
+                                <div class="mockup-mode">Premium • Gotowy</div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div class="mockup-content">
+                        <span class="version-pill">Fabric 1.21.8</span>
+                        <h2>Wersja 1.21.8 gotowa do startu</h2>
+                        <p>Stabilne FPS, automatyczne zarządzanie Javą 21 i błyskawiczne dołączanie na serwer.</p>
+
+                        <div class="mockup-play-row">
+                            <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="mockup-play-btn download-trigger">GRAJ</a>
+                            <span class="mockup-ram-pill">ZGC • 4 GB RAM</span>
+                        </div>
+
+                        <div class="mockup-server-card">
+                            <div class="server-top">
+                                <div>
+                                    <span class="server-name">MOONHYPE.PL</span>
+                                    <span class="server-status"><span class="pulse-dot"></span> Online</span>
+                                </div>
+                                <span class="server-qp-tag">Quick Play</span>
+                            </div>
+                            <div class="server-motd">
+                                Połącz się jednym kliknięciem bezpośrednio z ekranu głównego klienta.
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
 
-    <section id="features" class="features">
-        <div class="card" data-aos="fade-up">
-            <i class="fas fa-house"></i> <h3>Bezpieczna przystań</h3>
-            <p>Oferuję ci łatwe narzędzia do pilnowania porządku serwera!.</p>
-        </div>
-        <div class="card" data-aos="fade-up" data-aos-delay="100">
-            <i class="fas fa-bolt"></i>
-            <h3>Błyskawiczna reakcja</h3>
-            <p>Nie lubię czekać tak samo jak Ty. Odpowiadam na komendy szybciej, niż zdążysz mrugnąć :p</p>
-        </div>
-        <div class="card" data-aos="fade-up" data-aos-delay="200">
-            <i class="fas fa-wand-magic-sparkles"></i>
-            <h3>Czysta estetyka</h3>
-            <p>Wygląd ma znaczenie. Moje wiadomości są przejrzyste i ładne.</p>
+    <!-- FUNKCJE KLIENTA -->
+    <section id="features" class="section-block">
+        <div class="container">
+            <div class="section-head">
+                <span class="version-pill">Możliwości</span>
+                <h2>Wszystko w jednym oknie</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-gauge-high"></i></div>
+                    <h3>Optymalizacja Java 21 (ZGC)</h3>
+                    <p>Wbudowane flagi Generational ZGC eliminują mikro-ścinki FPS podczas czyszczenia pamięci oraz inteligentnie dobierają bezpieczny limit RAM.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-cubes"></i></div>
+                    <h3>Wbudowany Modrinth</h3>
+                    <p>Przeglądaj, instaluj i włączaj jednym kliknięciem modyfikacje pod Fabric 1.21.8 (Sodium, Iris, Mod Menu) bez ręcznego szukania plików.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-users"></i></div>
+                    <h3>Konta Premium i Non-Premium</h3>
+                    <p>Szybkie przełączanie między wieloma zapisanymi profilami, logowanie Microsoft oraz podgląd skina 3D w czasie rzeczywistym.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Quick Play MOONHYPE.PL</h3>
+                    <p>Podgląd statusu serwera na żywo i bezpośrednie dołączanie do rozgrywki jednym przyciskiem zaraz po uruchomieniu gry.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-terminal"></i></div>
+                    <h3>Konsola i diagnostyka</h3>
+                    <p>Podgląd strumienia wyjściowego Javy na żywo oraz kopiowanie raportów jednym kliknięciem w razie problemów z modami.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-sliders"></i></div>
+                    <h3>Pełna kontrola okna</h3>
+                    <p>Wybór rozdzielczości launchera, tryb pełnoekranowy oraz automatyczne ukrywanie okna po wystartowaniu Minecrafta.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-<section id="commands" class="commands">
-        <h2 data-aos="fade-down">Poznaj moje <span>możliwości</span></h2>
-        
-        <div class="command-wrapper">
-            
-            <div class="command-group" data-aos="fade-right">
-                <h3><i class="fas fa-gavel"></i> Moderacja</h3>
-                <div class="command-grid">
-                    <div class="cmd-item">
-                        <code>/ban</code>
-                        <p>Permanentnie usuwa użytkownika z serwera.</p>
-                    </div>
-                    <div class="cmd-item">
-                        <code>/kick</code>
-                        <p>Wyrzuca użytkownika.</p>
-                    </div>
-                    <div class="cmd-item">
-                        <code>/clear</code>
-                        <p>Szybkie sprzątanie chatu z określonej liczby wiadomości.</p>
-                    </div>
+    <!-- PASEK POBIERANIA NA DOLE -->
+    <section id="specs" class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-text">
+                    <span class="version-pill">GitHub Releases</span>
+                    <h2>Gotowy przetestować <span>HYPE CLIENT</span>?</h2>
+                    <p>Pobierz najnowszą kompilację testową v1.0.4 bezpośrednio z repozytorium GitHub.</p>
                 </div>
-            </div>
-
-            <div class="command-group" data-aos="fade-left">
-                <h3><i class="fas fa-music"></i> Muzyka</h3>
-                <div class="command-grid">
-                    <div class="cmd-item">
-                        <code>/graj</code>
-                        <p>Odtwarza utwór lub playlistę z linku/wyszukiwarki.</p>
-                    </div>
-                    <div class="cmd-item">
-                        <code>/kolejka</code>
-                        <p>Pokazuje listę utworów, które czekają na swoją kolej.</p>
-                    </div>
-                    <div class="cmd-item">
-                        <code>/pomin</code>
-                        <p>Głosowanie lub natychmiastowe przejście do kolejnego utworu.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="command-group" data-aos="fade-right">
-                <h3><i class="fas fa-ticket-alt"></i> System Ticketów</h3>
-                <div class="command-grid">
-                    <div class="cmd-item">
-                        <code>/setup_tickets</code>
-                        <p>Tworzy interaktywny panel do otwierania zgłoszeń.</p>
-                    </div>
-                    <div class="cmd-item">
-                        <code>/zamknij</code>
-                        <p>Archiwizuje ticket i przenosi go do kategorii LOGS.</p>
-                    </div>
-                    <div class="cmd-item">
-                        <code>/dodaj</code>
-                        <p>Dodaje kolejnego użytkownika do istniejącego ticketu.</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="support-section">
-        <div class="support-wrapper" data-aos="flip-up">
-            <div class="support-content">
-                <div class="support-icon-box">
-                    <i class="fas fa-headset"></i>
-                </div>
-                <div class="support-text">
-                    <h2>Potrzebujesz <span>pogadać</span>?</h2>
-                    <p>Coś nie działa? Masz pomysł na nową funkcję? Wpadnij na nasz serwer wsparcia. Czekamy na Ciebie!</p>
-                </div>
-                <div class="support-action">
-                    <a href="https://discord.gg/H23jvmrNG9" class="btn-support" target="_blank">
-                        Wbijaj do nas <i class="fas fa-external-link-alt"></i>
+                <div class="cta-actions">
+                    <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-primary download-trigger">
+                        <i class="fas fa-download"></i> Pobierz v1.0.4
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2026 Anly Bot. Stworzone z pasją dla Twojej społeczności.</p>
+    <footer class="footer">
+        <p>© 2026 HYPE CLIENT • Stworzone przez Ajzuk</p>
     </footer>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ 
-            duration: 1000, 
-            once: false, 
-            mirror: true 
-        });
+        // Automatyczne wykrycie bezpośredniego pliku instalatora (.exe / .zip) z GitHub Release v1.0.4
+        (async function resolveGithubReleaseAsset() {
+            const releasePageUrl = "https://github.com/Ajzuk32/hype/releases/tag/v1.0.4";
+            const apiUrl = "https://api.github.com/repos/Ajzuk32/hype/releases/tags/v1.0.4";
+            const assetInfoText = document.getElementById("assetInfoText");
+            const triggers = document.querySelectorAll(".download-trigger");
 
-        const btn = document.getElementById("theme-toggle");
-        const icon = btn.querySelector("i");
-        const body = document.body;
+            try {
+                const res = await fetch(apiUrl, { headers: { "Accept": "application/vnd.github+json" } });
+                if (!res.ok) return;
 
-        if (localStorage.getItem("theme") === "dark") {
-            body.classList.add("dark-mode");
-            icon.classList.replace("fa-moon", "fa-sun");
-        }
+                const data = await res.json();
+                if (Array.isArray(data.assets) && data.assets.length > 0) {
+                    const installer =
+                        data.assets.find(a => a.name.toLowerCase().endsWith(".exe")) ||
+                        data.assets.find(a => a.name.toLowerCase().endsWith(".msi")) ||
+                        data.assets[0];
 
-        btn.addEventListener("click", () => {
-            body.classList.toggle("dark-mode");
-            const isDark = body.classList.contains("dark-mode");
-            if (isDark) {
-                icon.classList.replace("fa-moon", "fa-sun");
-                localStorage.setItem("theme", "dark");
-            } else {
-                icon.classList.replace("fa-sun", "fa-moon");
-                localStorage.setItem("theme", "light");
+                    if (installer && installer.browser_download_url) {
+                        const sizeMB = (installer.size / (1024 * 1024)).toFixed(1);
+                        assetInfoText.textContent = `${installer.name} (${sizeMB} MB)`;
+                        triggers.forEach(btn => {
+                            btn.href = installer.browser_download_url;
+                        });
+                    }
+                }
+            } catch (_) {
+                triggers.forEach(btn => {
+                    btn.href = releasePageUrl;
+                });
             }
-        });
+        })();
     </script>
 </body>
 </html>
