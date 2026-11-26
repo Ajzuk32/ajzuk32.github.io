@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl"> 
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -170,7 +170,7 @@
             font-weight: 800;
         }
 
-        /* /* JEŚLI TO WIDZISZ TO DALES SIE KURWA NABRAC XD "L"  */
+        /* HERO */
         .hero-section {
             padding: 64px 24px 56px;
             text-align: center;
@@ -692,7 +692,7 @@
                     <a href="#features">Funkcje</a>
                     <a href="#specs">Pobierz</a>
                 </div>
-                <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-nav download-trigger">
+                <a href="https://www.mediafire.com/file/eytm5zzsogopwww/HypeClient-Setup-1.0.4.exe/file" target="_blank" rel="noopener" class="btn-nav">
                     <i class="fas fa-download"></i> Pobierz v1.0.4
                 </a>
             </div>
@@ -712,11 +712,11 @@
             </p>
 
             <div class="hero-actions">
-                <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-primary download-trigger">
+                <a href="https://www.mediafire.com/file/eytm5zzsogopwww/HypeClient-Setup-1.0.4.exe/file" target="_blank" rel="noopener" class="btn-primary">
                     <i class="fab fa-windows"></i> Pobierz klienta (v1.0.4)
                 </a>
-                <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-secondary">
-                    <i class="fab fa-github"></i> Zobacz na GitHub
+                <a href="#preview" class="btn-secondary">
+                    <i class="fas fa-desktop"></i> Zobacz podgląd
                 </a>
             </div>
 
@@ -725,7 +725,7 @@
                 <span>•</span>
                 <span>Premium & Non-Premium</span>
                 <span>•</span>
-                <span id="assetInfoText">GitHub Release v1.0.4</span>
+                <span>HypeClient-Setup-1.0.4.exe</span>
             </div>
 
             <div class="launcher-mockup" id="preview">
@@ -767,7 +767,7 @@
                         <p>Stabilne FPS, automatyczne zarządzanie Javą 21 i błyskawiczne dołączanie na serwer.</p>
 
                         <div class="mockup-play-row">
-                            <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="mockup-play-btn download-trigger">GRAJ</a>
+                            <a href="https://www.mediafire.com/file/eytm5zzsogopwww/HypeClient-Setup-1.0.4.exe/file" target="_blank" rel="noopener" class="mockup-play-btn">GRAJ</a>
                             <span class="mockup-ram-pill">ZGC • 4 GB RAM</span>
                         </div>
 
@@ -840,12 +840,12 @@
         <div class="container">
             <div class="cta-box">
                 <div class="cta-text">
-                    <span class="version-pill">GitHub Releases</span>
+                    <span class="version-pill">Instalator Windows</span>
                     <h2>Gotowy przetestować <span>HYPE CLIENT</span>?</h2>
-                    <p>Pobierz najnowszą kompilację testową v1.0.4 bezpośrednio z repozytorium GitHub.</p>
+                    <p>Pobierz najnowszą kompilację testową v1.0.4 (HypeClient-Setup-1.0.4.exe).</p>
                 </div>
                 <div class="cta-actions">
-                    <a href="https://github.com/Ajzuk32/hype/releases/tag/v1.0.4" target="_blank" rel="noopener" class="btn-primary download-trigger">
+                    <a href="https://www.mediafire.com/file/eytm5zzsogopwww/HypeClient-Setup-1.0.4.exe/file" target="_blank" rel="noopener" class="btn-primary">
                         <i class="fas fa-download"></i> Pobierz v1.0.4
                     </a>
                 </div>
@@ -857,38 +857,5 @@
         <p>© 2026 HYPE CLIENT • Stworzone przez Ajzuk</p>
     </footer>
 
-    <script>
-        (async function resolveGithubReleaseAsset() {
-            const releasePageUrl = "https://github.com/Ajzuk32/hype/releases/tag/v1.0.4";
-            const apiUrl = "https://api.github.com/repos/Ajzuk32/hype/releases/tags/v1.0.4";
-            const assetInfoText = document.getElementById("assetInfoText");
-            const triggers = document.querySelectorAll(".download-trigger");
-
-            try {
-                const res = await fetch(apiUrl, { headers: { "Accept": "application/vnd.github+json" } });
-                if (!res.ok) return;
-
-                const data = await res.json();
-                if (Array.isArray(data.assets) && data.assets.length > 0) {
-                    const installer =
-                        data.assets.find(a => a.name.toLowerCase().endsWith(".exe")) ||
-                        data.assets.find(a => a.name.toLowerCase().endsWith(".msi")) ||
-                        data.assets[0];
-
-                    if (installer && installer.browser_download_url) {
-                        const sizeMB = (installer.size / (1024 * 1024)).toFixed(1);
-                        assetInfoText.textContent = `${installer.name} (${sizeMB} MB)`;
-                        triggers.forEach(btn => {
-                            btn.href = installer.browser_download_url;
-                        });
-                    }
-                }
-            } catch (_) {
-                triggers.forEach(btn => {
-                    btn.href = releasePageUrl;
-                });
-            }
-        })();
-    </script>
 </body>
 </html>
